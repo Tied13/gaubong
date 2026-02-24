@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ToanBanGau - Thế Giới Gấu Bông</title>
+    <link rel="stylesheet" href="gaubong.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* --- CSS MỚI CHO PHẦN SẢN PHẨM --- */
+      .products-section {
+        padding: 60px 0;
+        background-color: #fff;
+      }
+      .products-section h2 {
+        text-align: center;
+        font-size: 2rem;
+        color: #333;
+        margin-bottom: 40px;
+        position: relative;
+      }
+      /* Gạch chân dưới tiêu đề */
+      .products-section h2::after {
+        content: "";
+        display: block;
+        width: 60px;
+        height: 3px;
+        background: #ff6b6b;
+        margin: 10px auto 0;
+      }
+
+      /* Lưới sản phẩm */
+      .product-grid {
+        display: grid;
+        /* Tự động chia cột: nhỏ nhất 250px, còn lại chia đều */
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+      }
+
+      /* Thẻ sản phẩm */
+      .product-card {
+        background: #fff;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+        text-align: center;
+        border: 1px solid #eee;
+      }
+
+      .product-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(255, 107, 107, 0.2);
+      }
+
+      .product-card img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover; /* Giúp ảnh không bị méo */
+        background-color: #f0f0f0;
+      }
+
+      .card-body {
+        padding: 20px;
+      }
+
+      .product-card h3 {
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+        color: #333;
+      }
+
+      .product-card .price {
+        color: #ff6b6b;
+        font-size: 1.1rem;
+        font-weight: bold;
+        margin-bottom: 15px;
+        display: block;
+      }
+
+      .btn-buy-now {
+        display: inline-block;
+        padding: 8px 25px;
+        background-color: #ff6b6b;
+        color: white;
+        border-radius: 20px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: 0.3s;
+      }
+      .btn-buy-now:hover {
+        background-color: #ff4757;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="container">
+        <a href="#" class="logo">ToanBanGau</a>
+        <nav>
+          <ul>
+            <li><a href="#home">Trang chủ</a></li>
+            <li><a href="#products">Sản phẩm</a></li>
+            <li><a href="#contact">Liên hệ</a></li>
+          </ul>
+        </nav>
+        <a href="#products" class="btn-primary">Mua Ngay</a>
+      </div>
+    </header>
+
+    <section id="home" class="hero">
+      <div class="container hero-content" id="heroBox">
+        <div class="hero-text">
+          <h1 id="sliderTitle">Gấu bông siêu dễ thương</h1>
+          <p id="sliderDesc">Ôm là mê ngay 💖</p>
+
+          <div class="slider-buttons">
+            <button onclick="prevSlide()">&#10094;</button>
+            <button onclick="nextSlide()">&#10095;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="features">
+      <div class="container">
+        <h2>Tại sao nên mua?</h2>
+        <div class="feature-grid">
+          <div class="feature-item">
+            <h3>Dễ thương vô đối</h3>
+            <p>Thiết kế đáng yêu, nhìn là muốn ôm ngay lập tức.</p>
+          </div>
+          <div class="feature-item">
+            <h3>Món quà ý nghĩa</h3>
+            <p>Gửi gắm tình cảm chân thành đến người thương.</p>
+          </div>
+          <div class="feature-item">
+            <h3>Chất liệu cao cấp</h3>
+            <p>Bông mềm mịn 100%, an toàn tuyệt đối cho da.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="products" class="products-section">
+      <div class="container">
+        <h2>Sản phẩm bán chạy</h2>
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <footer id="contact">
+      <div class="container">
+        <p>&copy; 2024 ToanBanGau. All rights reserved.</p>
+        <div class="socials">
+          <a href="#">Facebook</a>
+          <a href="#">Instagram</a>
+          <a href="#">Tiktok</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // --- PHẦN 1: SLIDER (BANNER) ---
+      const slideData = [
+        {
+          img: "anhsanpham/ad8998349faed83e2639b7379f06edbd.jpg",
+          title: "Gấu bông siêu dễ thương",
+          desc: "Ôm là mê ngay 💖",
+        },
+        {
+          img: "anhsanpham/aa6aa5521952b10726fda7a633e02bc0.jpg",
+          title: "Quà tặng Crush cực chất",
+          desc: "Thay lời muốn nói - Gửi trọn yêu thương 🎁",
+        },
+        {
+          img: "anhsanpham/6f1265dd6c5354e48446cf2fc7e48800.jpg",
+          title: "Khuyến mãi cực sốc",
+          desc: "Giảm ngay 20% khi mua combo hôm nay! 🔥",
+        },
+      ];
+
+      let current = 0;
+      const heroBox = document.getElementById("heroBox");
+      const titleTag = document.getElementById("sliderTitle");
+      const descTag = document.getElementById("sliderDesc");
+
+      function updateSlide() {
+        heroBox.style.backgroundImage = "url('" + slideData[current].img + "')";
+        titleTag.innerText = slideData[current].title;
+        descTag.innerText = slideData[current].desc;
+      }
+      updateSlide();
+
+      function nextSlide() {
+        current++;
+        if (current >= slideData.length) current = 0;
+        updateSlide();
+      }
+
+      function prevSlide() {
+        current--;
+        if (current < 0) current = slideData.length - 1;
+        updateSlide();
+      }
+
+      // --- PHẦN 2: DANH SÁCH SẢN PHẨM (MỚI) ---
+      // Bạn thêm sản phẩm ở đây nhé
+      const productList = [
+        {
+          name: "Gấu Brown Khổng Lồ",
+          price: "350.000đ",
+          img: "anhsanpham/ad8998349faed83e2639b7379f06edbd.jpg", // Nhớ thay đúng tên ảnh của bạn
+        },
+        {
+          name: "Thỏ Trắng Tai Dài",
+          price: "199.000đ",
+          img: "anhsanpham/aa6aa5521952b10726fda7a633e02bc0.jpg",
+        },
+        {
+          name: "Gấu Dâu Lotso",
+          price: "280.000đ",
+          img: "anhsanpham/6f1265dd6c5354e48446cf2fc7e48800.jpg",
+        },
+        {
+          name: "Vịt Vàng Bối Rối",
+          price: "150.000đ",
+          img: "anhsanpham/ad8998349faed83e2639b7379f06edbd.jpg", // Dùng tạm ảnh cũ nếu chưa có ảnh mới
+        },
+      ];
+
+      // Hàm hiển thị sản phẩm ra màn hình
+      const productGrid = document.getElementById("productGrid");
+
+      function renderProducts() {
+        let html = "";
+        productList.forEach((product) => {
+          html += `
+                <div class="product-card">
+                    <img src="${product.img}" alt="${product.name}">
+                    <div class="card-body">
+                        <h3>${product.name}</h3>
+                        <span class="price">${product.price}</span>
+                        <a href="#contact" class="btn-buy-now">Đặt Mua</a>
+                    </div>
+                </div>
+            `;
+        });
+        productGrid.innerHTML = html;
+      }
+
+      // Chạy hàm hiển thị
+      renderProducts();
+    </script>
+  </body>
+</html>
