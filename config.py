@@ -15,8 +15,11 @@ class Config:
     DB_SERVER = os.environ.get('DB_SERVER', 'localhost')
     DB_DATABASE = os.environ.get('DB_DATABASE', 'CourseRegistrationDB')
     
-    # Windows Authentication ('yes') hoặc SQL Server Authentication ('no' - dùng trong Docker)
-    DB_TRUSTED_CONNECTION = os.environ.get('DB_TRUSTED_CONNECTION', 'yes')
+    # Windows Authentication ('yes' tren Windows) hoac SQL Server Authentication ('no' tren Linux/Render/Docker)
+    DB_TRUSTED_CONNECTION = os.environ.get(
+        'DB_TRUSTED_CONNECTION',
+        'yes' if os.name == 'nt' else 'no'
+    )
     DB_USER = os.environ.get('DB_USER', 'sa')
     DB_PASSWORD = os.environ.get('DB_PASSWORD', 'StrongPass@2026')
 

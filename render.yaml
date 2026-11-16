@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: gaubong-course-registration
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: DB_SERVER
+        sync: false
+      - key: DB_DATABASE
+        value: CourseRegistrationDB
+      - key: DB_TRUSTED_CONNECTION
+        value: "no"
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_DRIVER
+        value: ODBC Driver 18 for SQL Server
+      - key: SECRET_KEY
+        generateValue: true
