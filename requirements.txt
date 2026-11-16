@@ -1,0 +1,9 @@
+# ============================================================
+# Hướng dẫn môi trường và thư viện Python - Nhóm 08 CNPM
+# Cài đặt: pip install -r requirements.txt
+# Chạy với Docker: docker compose up --build -d
+# ============================================================
+
+Flask>=2.3.0
+pyodbc>=4.0.39
+Werkzeug>=2.3.0
